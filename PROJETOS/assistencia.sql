@@ -6,6 +6,7 @@
 -- V4: A Versão V4 Adicionou INDEX + VIEW.
 -- V5: A Versão V5 Foi adicionado comentários explicativos.
 -- V6: A Versão V6 adicionou consultas de estoque com GROUP BY e ORDER BY.
+-- V7: A Versão V7 adicionou EXPLAIN para analisar consultas de estoque.
 -- ATENÇAO: Todo comentário começará com COM-V0 <- Sendo o V de versão + Numero da versão
 
 
@@ -263,6 +264,10 @@ GROUP BY fabricante
 HAVING SUM(quantidade_estoque) > 10
 ORDER BY total_estoque DESC;
 
+
+-- COM-V7: Exibe como o banco executa a consulta de peças com estoque baixo.
+EXPLAIN SELECT * FROM PECA
+WHERE quantidade_estoque <= 10;
 
 -- COM-V5: Exclui todos os relacionamentos cadastrados na tabela CHAMADO_PECA.
 DELETE FROM CHAMADO_PECA;
