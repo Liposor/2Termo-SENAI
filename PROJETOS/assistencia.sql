@@ -192,6 +192,17 @@ INSERT INTO CHAMADO_PECA (id_chamado, id_peca) VALUES
 -- COM-V2: Exibe todos os relacionamentos cadastrados entre chamados e peças.
 SELECT * FROM CHAMADO_PECA;
 
+-- COM-V4: Cria um Transaction para alterar a quantidade de peças no estoque.
+START TRANSACTION; 
+
+UPDATE PECA SET quantidade_estoque = quantidade_estoque + 3.00 WHERE id_peca = 2
+
+
+SELECT nome_peca, quantidade_estoque FROM PECA Where id_peca = 2;
+
+
+ROLLBACK; 
+
 
 -- COM-V4: Cria um INDEX para otimizar as consultas que utilizam o status do chamado e a data de abertura.
 CREATE INDEX IDX_CHAMADO_SITUACAO_DATA ON CHAMADO (status_defeito, data_abertura);
@@ -252,6 +263,8 @@ SELECT * FROM TECNICO;
 
 -- COM-V5: Exibe todos os dados cadastrados na tabela EQUIPAMENTO.
 SELECT * FROM EQUIPAMENTO;
+
+
 
 -- COM-V5: Exibe todos os dados cadastrados na tabela CHAMADO.
 SELECT * FROM CHAMADO;
