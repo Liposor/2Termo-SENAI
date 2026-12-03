@@ -5,6 +5,7 @@
 -- V3: A Versão V3 foi alterado algumas Tabelas.
 -- V4: A Versão V4 Adicionou INDEX + VIEW.
 -- V5: A Versão V5 Foi adicionado comentários explicativos.
+-- V6: A Versão V6 adicionou consultas de estoque com GROUP BY e ORDER BY.
 -- ATENÇAO: Todo comentário começará com COM-V0 <- Sendo o V de versão + Numero da versão
 
 
@@ -195,7 +196,7 @@ SELECT * FROM CHAMADO_PECA;
 -- COM-V4: Cria um Transaction para alterar a quantidade de peças no estoque.
 START TRANSACTION; 
 
-UPDATE PECA SET quantidade_estoque = quantidade_estoque + 3.00 WHERE id_peca = 2
+UPDATE PECA SET quantidade_estoque = quantidade_estoque + 3.00 WHERE id_peca = 2;
 
 
 SELECT nome_peca, quantidade_estoque FROM PECA Where id_peca = 2;
@@ -234,6 +235,30 @@ WHERE quantidade_estoque <= 10;
 
 -- COM-V4: Exibe os dados da VIEW de peças com estoque baixo.
 SELECT * FROM vw_pecas_estoque_baixo;
+
+
+-- COM-V6: Exibe as peças em ordem crescente de quantidade em estoque.
+SELECT nome_peca, quantidade_estoque FROM PECA
+ORDER BY quantidade_estoque ASC;
+
+-- COM-V6: Exibe as peças em ordem decrescente de quantidade em estoque.
+SELECT nome_peca, quantidade_estoque FROM PECA
+ORDER BY quantidade_estoque DESC;
+
+-- COM-V6: Agrupa as peças por fabricante e exibe a quantidade total em estoque.
+SELECT fabricante, SUM(quantidade_estoque) AS total_estoque FROM PECA
+GROUP BY fabricante
+ORDER BY total_estoque DESC;
+
+-- COM-V6: Exibe a quantidade de tipos de peças cadastradas por fabricante.
+SELECT fabricante, COUNT(*) AS total_pecas FROM PECA
+GROUP BY fabricante;
+
+-- COM-V6: Exibe os fabricantes que possuem mais de 10 unidades em estoque.
+SELECT fabricante, SUM(quantidade_estoque) AS total_estoque FROM PECA
+GROUP BY fabricante
+HAVING SUM(quantidade_estoque) > 10
+ORDER BY total_estoque DESC;
 
 
 -- COM-V5: Exclui todos os relacionamentos cadastrados na tabela CHAMADO_PECA.
