@@ -14,13 +14,13 @@
 
 
 -- COM-V1: Cria o banco de dados de assistencia Técnica
-CREATE DATABASE IF NOT EXISTS assistencia_tecnica;
+CREATE DATABASE IF NOT EXISTS assistencia_tecnicaV6;
 
 
 
 
 -- COM-V1: Utiliza o banco de dados da asssitência Técnica
-USE assistencia_tecnica;
+USE assistencia_tecnicaV6;
 
 
 
@@ -196,7 +196,10 @@ SELECT * FROM CHAMADO_PECA;
 -- COM-V4: Cria um Transaction para alterar a quantidade de peças no estoque.
 START TRANSACTION; 
 
+SELECT nome_peca, quantidade_estoque FROM PECA Where id_peca = 2;
+
 UPDATE PECA SET quantidade_estoque = quantidade_estoque + 3.00 WHERE id_peca = 2;
+
 
 
 SELECT nome_peca, quantidade_estoque FROM PECA Where id_peca = 2;
